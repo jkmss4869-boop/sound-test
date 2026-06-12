@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Test Âm Thanh ZV</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+        button { padding: 20px 40px; font-size: 20px; cursor: pointer; background: #6c5ce7; color: white; border: none; border-radius: 10px; }
+        button:hover { background: #a29bfe; }
+    </style>
+</head>
+<body>
+
+    <button id="winButton">Hoàn thành game!</button>
+
+    <script>
+        // Sử dụng âm thanh vỗ tay từ kho của Google
+        const victoryAudio = new Audio('https://actions.google.com/sounds/v1/crowd/applause.ogg');
+
+        const btn = document.getElementById('winButton');
+
+        btn.addEventListener('click', () => {
+            // Phát âm thanh
+            victoryAudio.play()
+                .then(() => {
+                    alert("Chúc mừng bạn đã hoàn thành!");
+                })
+                .catch(error => {
+                    console.error("Trình duyệt chặn âm thanh tự động:", error);
+                    alert("Đã hoàn thành! (Lưu ý: Trình duyệt có thể cần bạn tương tác trước)");
+                });
+        });
+    </script>
+</body>
+</html>
